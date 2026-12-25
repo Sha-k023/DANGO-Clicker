@@ -1,0 +1,121 @@
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#4a2b2f;--sub:#7a5a5c;--line:#e6d5cc;--red:#c93e66;--paper:#fffdf8;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;overflow:auto;background:linear-gradient(#232a4a,#141830) fixed;color:var(--ink);font-family:"Hiragino Maru Gothic ProN","Yu Gothic",Meiryo,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{cursor:default}
+button:focus-visible{outline:3px solid #e8a33d}
+[hidden]{display:none!important}
+.topleft{position:fixed;z-index:2;top:calc(env(safe-area-inset-top,0px) + 8px);left:14px;display:flex;align-items:center;gap:10px;font-size:.78rem}
+#reset{background:none;color:#c3bdd6;border:1px solid #6a7099;padding:3px 10px}
+#warn{color:#ffd36b}
+main{width:100%;max-width:760px;margin:auto;flex:none;padding:40px 12px 1vh;display:grid;gap:1vh 20px;grid-auto-rows:1fr}
+@media (min-width:600px){main{grid-template-columns:1fr 1fr}}
+main>section{background:var(--paper);border:3px solid var(--ink);border-radius:24px;padding:1.2vh 14px;box-shadow:0 5px 0 #4a2b2f33;min-width:0}
+.stage{text-align:center}
+#count{font-size:clamp(1.4rem,5vh,2.6rem);font-weight:700;color:var(--red);font-variant-numeric:tabular-nums}
+.sub{color:var(--sub);font-size:.85rem}
+#dango{border:0;background:none;margin-top:1vh;padding:0 40px;touch-action:manipulation;user-select:none}
+#dango:active{transform:scale(.94)}
+#dango i{display:block;width:min(100px,7.5vh);height:min(96px,7.2vh);margin:-6px auto 0;border-radius:50%;border:3px solid var(--ink);box-shadow:inset -10px -10px 0 #0002}
+#dango b{display:block;width:10px;height:min(70px,5vh);margin:-4px auto 0;background:#c59a63;border-radius:0 0 6px 6px}
+@media (min-width:600px){#dango i{width:min(100px,14vh);height:min(96px,13.4vh)}#dango b{height:min(70px,10vh)}}
+#bonus,#msg{font-size:.75rem;margin-top:.6vh;min-height:1.3em}
+#msg{color:var(--red);font-weight:700}
+main>section.side{contain:size;display:flex;flex-direction:column;min-height:340px}
+.tabs{display:flex;gap:16px;border-bottom:2px solid var(--line);flex:none}
+.tab{background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;padding:2px 2px 5px;font-weight:700;color:var(--sub)}
+.tab.on{color:var(--ink);border-bottom-color:var(--red)}
+.panel{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.mini{background:none;border:1px solid var(--line);border-radius:8px;padding:2px 10px;font-size:.78rem;color:var(--sub)}
+.mini.on{border-color:var(--red);color:var(--red);font-weight:700}
+#qty{display:flex;gap:6px;justify-content:flex-end;padding:5px 0 2px}
+.item{width:100%;display:grid;grid-template-columns:1fr auto;gap:0 12px;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:6px 4px}
+.item:enabled:hover{background:#fdeef2}
+.item .name{font-weight:700}
+.item .cost{color:var(--red);font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.item .desc{grid-column:1/-1;font-size:.78rem;color:var(--sub)}
+.item:disabled,.item:disabled .cost,.item:disabled .desc{color:#a8999a}
+.foot{display:flex;align-items:center;gap:8px;padding-top:5px;font-size:.72rem;color:var(--sub);flex:none}
+#status{flex:1}
+/* 串づくり: 左に縦の串、右に味の皿 */
+.maker{display:grid;grid-template-columns:104px 1fr;gap:10px;padding-top:8px}
+#slots{display:flex;flex-direction:column;align-items:center;background:linear-gradient(#c59a63,#c59a63) 28px 0/6px 100% no-repeat;padding-bottom:12px}
+#slots button{display:flex;align-items:center;gap:6px;width:100%;background:none;border:0;padding:0 0 0 7px;font-size:.72rem;font-weight:700}
+.ball{display:block;flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--ink);box-shadow:inset -4px -4px 0 #0002}
+#slots .ball{width:48px;height:48px}
+#slots button[aria-pressed="true"] .ball{box-shadow:inset -4px -4px 0 #0002,0 0 0 4px var(--red)}
+#flavors{display:grid;grid-template-columns:1fr 1fr;gap:5px;align-content:start}
+#flavors button{display:flex;align-items:center;gap:6px;text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;padding:4px;font-size:.75rem;line-height:1.3}
+#flavors button:enabled:hover{border-color:var(--red)}
+#flavors small{display:block;color:var(--sub);font-size:.65rem}
+#flavors button.out{border-style:dashed;background:#eee6e3}
+#flavors button.out .ball{opacity:.35}
+#flavors button:disabled .ball{filter:grayscale(1);opacity:.35}
+.center{text-align:center}
+#preview{font-size:.78rem;margin-top:6px;font-variant-numeric:tabular-nums}
+.up{color:#2f7a3d}.down{color:#b3261e}
+#apply{background:var(--red);color:#fff;border:2px solid var(--ink);border-radius:12px;font-weight:700;padding:4px 20px;margin-top:4px}
+#apply:disabled{background:#d9cbc6;border-color:#a8999a}
+#near{font-size:.75rem;font-weight:700;color:var(--red)}
+#book{font-size:.78rem;list-style:none;padding:0;margin:4px 0}
+#book li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--line)}
+/* 串タブ: 団子と購入の場所をまとめた大きなパネル。左に串と決定ボタン、右に味 */
+main.wide{grid-template-columns:1fr}
+main.wide>.stage{display:none}
+main.wide>section.side{min-height:0}
+#mcount{margin-top:6px;font-weight:700}
+.wide .maker{grid-template-columns:110px 1fr;gap:12px;padding:10px 0;align-items:center}
+.wide #slots{--ball:clamp(44px,8vh,68px);position:relative;background:none;padding:0;gap:0}
+.wide #slots::before{content:"";position:absolute;left:calc(50% - 4px);top:8px;bottom:0;width:8px;background:#c59a63;border-radius:6px}
+.wide #slots::after{content:"";height:36px}
+.wide #slots button{position:relative;justify-content:center;padding:0;height:var(--ball)}
+.wide #slots .ball{width:var(--ball);height:var(--ball)}
+.wide #slots button span:last-child{position:absolute;left:calc(50% + var(--ball)/2 + 6px)}
+.wide #apply{width:100%;margin-top:10px;padding:8px 2px;font-size:.8rem}
+.wide #flavors{gap:8px;align-content:center}
+.wide #flavors button{padding:8px 6px;font-size:.82rem;min-height:56px}
+.wide #preview{font-size:.95rem}
+@media (min-width:600px){
+.wide .maker{grid-template-columns:170px 1fr;gap:24px}
+.wide #flavors{grid-template-columns:repeat(3,1fr)}
+.wide #flavors button{flex-direction:column;justify-content:center;text-align:center;min-height:100px}
+}
+/* 1画面に収め、スクロールするのは味の選択だけ */
+.wide #p-make{display:flex;flex-direction:column;overflow:hidden}
+.wide .maker{flex:1;min-height:0;grid-template-rows:minmax(0,1fr);align-items:stretch;padding:6px 0}
+.wide .maker>div:first-child{align-self:center}
+.wide #slots{--ball:clamp(34px,7vh,68px)}
+.wide #slots::after{height:clamp(14px,4vh,36px)}
+.wide #apply{margin-top:6px}
+.wide #flavors{min-height:0;overflow-y:auto;overscroll-behavior:contain;align-content:start;grid-auto-rows:max-content;padding-right:4px}
+.wide #preview,.wide #near,#mcount{flex:none}
+/* 実績 */
+#toast{position:fixed;z-index:3;left:14px;top:calc(env(safe-area-inset-top,0px) + 42px);display:grid;gap:6px;pointer-events:none}
+#toast div,#achs li{display:flex;align-items:center;gap:10px}
+#toast div{background:var(--paper);border:3px solid var(--ink);border-radius:14px;padding:6px 14px 6px 10px;font-size:.8rem;box-shadow:0 4px 0 #0004}
+.icon{display:flex;flex-direction:column;align-items:center;flex:none}
+.icon i{width:14px;height:14px;margin-top:-2px;border-radius:50%;border:1.5px solid var(--ink)}
+.icon::after{content:"";width:3px;height:8px;background:#c59a63}
+#achs{list-style:none;padding:0;margin:4px 0;font-size:.8rem}
+#achs li{padding:5px 2px;border-bottom:1px solid var(--line)}
+#achs small{display:block;color:var(--sub)}
+#achs .locked{color:#a8999a}
+#achs .locked small{color:inherit}
+#achs .locked .icon{filter:grayscale(1);opacity:.35}
+/* 実績: お品書き風のカードと、のれん色の通知 */
+#achcount{text-align:center;padding:6px 0;font-weight:700}
+#achs{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 2px 6px}
+#achs li{flex-direction:column;text-align:center;gap:4px;padding:10px 6px;background:#fff5e6;border:2px solid var(--ink);border-radius:14px;box-shadow:0 3px 0 #4a2b2f33}
+#achs li.locked{background:none;border:2px dashed var(--line);box-shadow:none}
+#achs .icon i{width:20px;height:20px;box-shadow:inset -3px -3px 0 #0002}
+#achs .icon::after{width:4px;height:11px}
+#achs li>span:last-child{width:100%}
+.bar{display:block;height:6px;margin-top:5px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar u{display:block;height:100%;background:var(--red)}
+#toast div{background:#232a4a;color:#fff;border-color:#ffd36b;padding:10px 18px 10px 14px;animation:pop .4s cubic-bezier(.2,1.5,.5,1)}
+#toast small{color:#ffd36b}
+#toast b{display:block;font-size:1rem}
+#toast .icon i{width:18px;height:18px}
+@keyframes pop{from{transform:translateX(-120%)}}
+@media (prefers-reduced-motion:reduce){#toast div{animation:none}}
