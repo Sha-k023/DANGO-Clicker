@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>団子クリッカー</title>
+<meta name="description" content="団子をクリックして焼き、強化を買って生産を増やすクリッカーゲームです。三色の味を串に刺して隠しレシピを集めます。藍色の背景と団子が目印の、放置でも増えるインクリメンタルゲームです。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="topleft"><button id="reset">最初から</button><span id="warn" role="status"></span></div>
+<div id="toast" role="status"></div>
+<main>
+<section class="stage">
+  <div id="count">0本</div>
+  <div class="sub" id="rate"></div>
+  <button id="dango" aria-label="団子を焼く"><i></i><i></i><i></i><b></b></button>
+  <div class="sub" id="bonus"></div>
+  <div id="msg" role="status">団子を押して焼こう</div>
+</section>
+<section class="side">
+  <div class="tabs" role="tablist">
+    <button class="tab on" role="tab" data-p="shop">購入</button>
+    <button class="tab" role="tab" data-p="make" hidden>串</button>
+    <button class="tab" role="tab" data-p="ach">実績</button>
+    <button class="tab" role="tab" data-p="book" hidden>レシピ帳</button>
+  </div>
+  <div class="panel" id="p-shop">
+    <div id="qty"><button class="mini on" data-q="1">×1</button><button class="mini" data-q="10">×10</button><button class="mini" data-q="0">最大</button></div>
+    <div id="shop"></div>
+  </div>
+  <div class="panel center" id="p-make" hidden>
+    <div class="sub" id="mcount"></div>
+    <div class="maker"><div><div id="slots"></div></div><div id="flavors"></div></div>
+    <div id="preview"></div>
+    <div id="near" role="status"></div>
+  </div>
+  <div class="panel" id="p-ach" hidden><div class="sub" id="achcount"></div><ul id="achs"></ul></div>
+  <div class="panel" id="p-book" hidden><div class="sub" id="found"></div><ul id="book"></ul></div>
+  <div class="foot"><span id="status"></span><button class="mini" id="save">保存</button></div>
+</section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
