@@ -119,3 +119,33 @@ main.wide>section.side{min-height:0}
 #toast .icon i{width:18px;height:18px}
 @keyframes pop{from{transform:translateX(-120%)}}
 @media (prefers-reduced-motion:reduce){#toast div{animation:none}}
+/* 金の団子と、効果の残り時間 */
+#gold{position:fixed;z-index:4;width:64px;padding:6px 0;border:0;background:radial-gradient(#ffe9a0aa,#0000 70%);touch-action:manipulation;animation:shine .8s ease-in-out infinite alternate}
+#gold i{display:block;width:34px;height:34px;margin:-4px auto 0;border-radius:50%;border:2px solid #8a5a00;background:#ffd84d;box-shadow:inset -5px -5px 0 #d99a00,inset 5px 5px 0 #fff3bd}
+#gold b{display:block;width:6px;height:18px;margin:-2px auto 0;background:#c59a63;border-radius:0 0 4px 4px}
+@keyframes shine{to{transform:scale(1.12) rotate(6deg);filter:brightness(1.15)}}
+#buff{position:fixed;z-index:2;top:calc(env(safe-area-inset-top,0px) + 8px);right:14px;background:#ffd36b;border:2px solid var(--ink);border-radius:999px;padding:3px 12px;font-size:.78rem;font-weight:700;pointer-events:none;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){#gold{animation:none}}
+/* 1回限りの強化 */
+.item.boon{background:#fff5e6;border:2px solid #e8a33d;border-radius:10px;margin-bottom:5px}
+/* 共有 */
+#share{width:min(92vw,560px);max-height:92vh;padding:12px;background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:20px;text-align:center}
+#share::backdrop{background:#000a}
+#card{display:block;width:100%;height:auto;border-radius:10px}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}
+.actions .mini{font-size:.9rem;padding:7px 14px;border-color:var(--red);color:var(--red);font-weight:700;text-decoration:none}
+#share p{margin:8px 0 0;font-size:.72rem}
+.share-btn{margin-top:8px;background:var(--red);color:#fff;border:2px solid var(--ink);border-radius:999px;padding:6px 18px;font-size:.85rem;font-weight:700;box-shadow:0 3px 0 #4a2b2f55}
+.share-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #4a2b2f55}
+.maker .share-btn{display:block;width:100%;margin-top:4px;padding:6px 2px;font-size:.72rem}
+/* 真っ白な玉には影を付けない */
+#dango i.white,.ball.white,#achs .icon i.white{box-shadow:none}
+#slots button[aria-pressed="true"] .ball.white{box-shadow:0 0 0 4px var(--red)}
+/* あの猫の行方: 玉を白猫にする（耳・サングラス・鼻・ひげ、下の玉にしっぽ） */
+#dango i.shades,.ball.shades{position:relative}
+#dango i.shades::after,.ball.shades::after{content:"";position:absolute;z-index:1;left:-30%;top:-22%;width:180%;height:132%;background:var(--cat) center/100% 100% no-repeat;pointer-events:none}
+#dango i.shades:nth-of-type(1)::after,#slots button:nth-child(1) .shades::after{background-image:var(--head)}
+#dango i.shades:nth-of-type(3)::after,#slots button:nth-child(3) .shades::after{background-image:var(--tail)}
+#dango:has(.shades){margin-top:calc(1vh + 22px)}
+#slots:has(.shades){margin-top:14px}
+#slots button:has(.shades) span:last-child{transform:translateX(22px)}
