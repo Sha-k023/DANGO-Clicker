@@ -10,11 +10,14 @@
 <body>
 <div class="topleft"><button id="reset">最初から</button><span id="warn" role="status"></span></div>
 <div id="toast" role="status"></div>
+<button id="gold" aria-label="金の団子" hidden><i></i><i></i><i></i><b></b></button>
+<div id="buff" hidden></div>
 <main>
 <section class="stage">
   <div id="count">0本</div>
   <div class="sub" id="rate"></div>
   <button id="dango" aria-label="団子を焼く"><i></i><i></i><i></i><b></b></button>
+  <div><button class="share-btn">この串を共有</button></div>
   <div class="sub" id="bonus"></div>
   <div id="msg" role="status">団子を押して焼こう</div>
 </section>
@@ -31,7 +34,7 @@
   </div>
   <div class="panel center" id="p-make" hidden>
     <div class="sub" id="mcount"></div>
-    <div class="maker"><div><div id="slots"></div></div><div id="flavors"></div></div>
+    <div class="maker"><div><div id="slots"></div><button class="share-btn">この串を共有</button></div><div id="flavors"></div></div>
     <div id="preview"></div>
     <div id="near" role="status"></div>
   </div>
@@ -40,6 +43,16 @@
   <div class="foot"><span id="status"></span><button class="mini" id="save">保存</button></div>
 </section>
 </main>
+<dialog id="share" aria-label="団子を共有">
+  <canvas id="card" width="1200" height="675"></canvas>
+  <div class="actions">
+    <button class="mini" id="send" hidden>画像を共有</button>
+    <a class="mini" id="dl" download="dango.png">画像を保存</a>
+    <a class="mini" id="post" target="_blank" rel="noopener">Xに投稿</a>
+    <button class="mini" id="close">閉じる</button>
+  </div>
+  <p class="sub">「Xに投稿」には文章だけが入ります。画像は保存してから、投稿画面で添付してください。</p>
+</dialog>
 <script src="script.js"></script>
 </body>
 </html>
